@@ -12,7 +12,7 @@ document.write(`
   #c3 .scr-text{position:relative}
   #c3 .scr-text p{margin:0 0 .8em}
   #c3 .scr.armed .scr-text{overflow:hidden;max-height:var(--peek);transition:max-height .7s ease}
-  #c3 .scr.armed .scr-text:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4em;background:linear-gradient(rgba(232,216,181,0),var(--pa) 85%);pointer-events:none}
+  #c3 .scr.armed .scr-text:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4em;background:linear-gradient(#8a6b45,#6a4b2f);,var(--pa) 85%);pointer-events:none}
   #c3 .rope{display:block;position:relative;z-index:1;width:calc(100% + 20px);margin:0 -10px;min-height:46px;padding:0 34px;border:0;cursor:pointer;font:700 12px var(--hd);letter-spacing:.14em;color:#f3e8cc;background:linear-gradient(#a23a2a,#7d261a);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%);transition:filter .2s}
   #c3 .rope:hover{filter:brightness(1.18)}
   #c3 .rope:focus-visible{outline:2px solid var(--go);outline-offset:3px}
