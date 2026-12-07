@@ -1,9 +1,9 @@
 /* Compass background: 3 big compasses + small scattered ones in each section.
-   Needs compass-big.png and compass-small.png in the same folder. */
+   Needs assets/images/compass-big.png and assets/images/compass-small.png. */
 (function () {
-  var BIG = 'compass-big.png', SMALL = 'compass-small.png';
-
+var BIG = 'assets/images/compass-big.png', SMALL = 'assets/images/compass-small.png';
   var style = document.createElement('style');
+   
   style.textContent =
     'section{isolation:isolate}' +
     'section>.cmp-layer{position:absolute!important;top:0;right:0;bottom:0;left:0;' +
