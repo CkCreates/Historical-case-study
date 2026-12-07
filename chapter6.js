@@ -1,8 +1,8 @@
-/* Chapter 6 of the Mazaua voyage */
+/* Chapter 5 — Why the Butuan Claim Persisted */
 document.write(`
-<section id="c6" class="arch" data-t="VI · Persistence">
+<section id="c5" class="arch" data-t="V · Persistence">
   <div class="w">
-    <span class="ch">CHAPTER VI — WHY THE BUTUAN CLAIM PERSISTED</span>
+    <span class="ch">CHAPTER V — WHY THE BUTUAN CLAIM PERSISTED</span>
     <h2>The Butuan Claim</h2>
 
     <p class="rv">
@@ -42,7 +42,7 @@ document.write(`
     </p>
 
     <p class="fact rv">
-      <span class="tag">ADDED CONTEXT: DATING THE BOATS</span>
+      <span class="tag">CONTEXT: DATING THE BOATS</span>
       Radiocarbon dates place the oldest boat at about 320 AD, another at
       about 900 AD and the third at about 1250 AD, so the finds span roughly
       the 4th to the 13th centuries. Early dating results were inconsistent,
@@ -54,6 +54,11 @@ document.write(`
     <p class="interp rv">
       The archaeology establishes Butuan's historical significance more clearly than it establishes the exact location of the Mass. The balangay boats show maritime capability, the gold finds show economic importance, and the trade artifacts show international connections. None of them directly confirms that Magellan's expedition celebrated Mass in Butuan on March 31, 1521. Compared with Pigafetta's eyewitness account and the NHCP's evaluation, the Butuan claim remains an important but unproven alternative to the official identification of Limasawa (NHCP, 2020).
     </p>
+
+    <div class="vrow rv">
+      <p>The primary sources and research documents behind this debate are collected in a separate archive.</p>
+      <button class="btn" type="button" data-arc>EXPLORE THE SUPPLEMENTARY ARCHIVE</button>
+    </div>
   </div>
 </section>
 `);

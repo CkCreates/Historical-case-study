@@ -60,7 +60,7 @@ h2{font-size:clamp(26px,4vw,40px)}
 .doc:nth-child(odd){transform:rotate(-1.2deg)}.doc:nth-child(even){transform:rotate(1deg)}
 .doc:hover{transform:scale(1.04) rotate(0)}
 .doc b{font:700 15px var(--hd);display:block;color:var(--br);margin-bottom:6px}
-dialog{max-width:680px;width:92vw;background:var(--pa);color:var(--ink);border:3px double var(--br);padding:26px;max-height:88vh}
+dialog{overflow:auto;max-width:680px;width:92vw;background:var(--pa);color:var(--ink);border:3px double var(--br);padding:26px;max-height:88vh}
 dialog::backdrop{background:rgba(5,12,20,.85)}
 dialog dl{margin:0}dialog dt{font:11px var(--hd);letter-spacing:.15em;color:var(--br);margin-top:12px}dialog dd{margin:2px 0}
 .bars{margin:20px 0}.bar{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14px}
@@ -76,27 +76,63 @@ ol.bib li{margin-bottom:12px;font-size:14px}
 .sm{font-size:14px;color:var(--ap)}
 @media(max-width:700px){.cols{grid-template-columns:1fr}.w{padding-left:14px}#rail{display:none}.bar{grid-template-columns:90px 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
-</style><script>window.INIT=[]</script></head><body>
+
+[hidden]{display:none!important}
+body.land{overflow:hidden}body.land header,body.land #rail{display:none}
+#landing{position:fixed;inset:0;overflow:auto;z-index:5;background:radial-gradient(circle at 50% 30%,var(--oc),var(--nv))}
+#landing section{min-height:100%;display:flex;align-items:center;padding-top:40px}
+.btn{display:inline-block;min-height:44px;text-decoration:none;margin-right:10px}
+.btn.alt{background:transparent;color:var(--go);border:2px solid var(--go)}.btn.alt:hover{background:var(--go);color:var(--nv)}
+nav button,.ctl button{min-height:40px}
+#unf{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;perspective:1400px;overflow:hidden}
+#unf.go{display:flex}
+#unf i{width:50%;height:100%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 16%),linear-gradient(var(--pa),var(--ap));box-shadow:inset 0 0 90px rgba(118,84,58,.7);opacity:0}
+#unf .l{transform-origin:left;animation:ul 1.8s ease-in forwards}#unf .r{transform-origin:right;animation:ur 1.8s ease-in forwards}
+@keyframes ul{0%{opacity:0}20%,40%{opacity:1;transform:none}100%{opacity:1;transform:rotateY(-105deg)}}
+@keyframes ur{0%{opacity:0}20%,40%{opacity:1;transform:none}100%{opacity:1;transform:rotateY(105deg)}}
+#snd{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;background:var(--nv);color:var(--go);border:1px solid var(--go);font:12px var(--hd);padding:0 14px;cursor:pointer}
+.hmap{position:relative;isolation:isolate}
+.hmap:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;filter:sepia(.9);background:repeating-linear-gradient(0deg,transparent 0 59px,rgba(185,154,98,.3) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,rgba(185,154,98,.3) 59px 60px)}
+body.locked header,body.locked #rail{display:none}
+.cols>div{background:var(--pa)!important;color:var(--ink)}.cols>div:first-child{border-top:6px solid #1d4d63}.cols>div:last-child{border-top:6px solid #7a3b1c}
+.cl-l,.cl-m{font-size:clamp(26px,4vw,40px);text-align:center;margin:0 0 .4em;padding:.25em 0;border-bottom:2px solid}
+.cl-l{color:#1d4d63}.cl-m{color:#7a3b1c}
+.pan{display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:30px;align-items:start}
+.pan figure{margin:0;position:sticky;top:90px}.pan figcaption{font-size:12px;font-style:italic;margin-top:6px}
+.ph{aspect-ratio:3/4;border:2px solid var(--br);background:var(--ap);display:grid;place-items:center}.pan img{width:100%;border:2px solid var(--br)}
+.stm{border:2px solid var(--br);padding:14px 16px;margin:20px 0;background:rgba(255,255,255,.4);font-size:15px}
+.vrow{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:34px;border-top:1px solid var(--br);padding-top:20px}
+.vrow p{flex:1;min-width:160px;text-align:center;font:italic 20px var(--st);margin:0}
+.srcgrid h4{font:700 15px var(--hd);margin:.2em 0}.srcgrid h3{grid-column:1/-1;margin:26px 0 0;font-size:18px;color:var(--br);border-bottom:1px solid var(--br)}
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.src{background:#f3e8cc;border:1px solid var(--br);padding:14px;transition:transform .25s,box-shadow .25s;font-size:14px}
+.src:hover,.src:focus-within{transform:translateY(-4px);box-shadow:0 8px 14px rgba(41,37,31,.3)}
+.src.pri{border-left:7px solid #8b2d20}.src.sec{border-left:7px solid #1d4d63}.src.tr{border-left:7px solid #a8741a}
+.bdg{font:11px var(--hd);letter-spacing:.08em}.src .st{font-size:12px;font-style:italic;margin:8px 0 0}
+.src button{min-height:40px;background:none;border:1px solid var(--br);color:var(--br);font:11px var(--hd);cursor:pointer;margin-left:8px;padding:0 10px}
+@media(max-width:700px){.pan{grid-template-columns:1fr}.pan figure{position:static;max-width:240px;margin:auto}.vrow{flex-direction:column}#unf i{background-size:auto}}
+</style><script>window.INIT=[]</script></head><body class="land locked">
 <header><svg id="compass" viewBox="0 0 40 40" role="img" aria-label="Compass showing voyage progress"><circle cx="20" cy="20" r="18" fill="none" stroke="#B99A62" stroke-width="2"/><text x="17" y="9" font-size="7" fill="#B99A62">N</text><g id="needle"><path d="M20 6L24 20L20 34L16 20Z" fill="#B99A62"/><path d="M20 6L24 20H16Z" fill="#E8D8B5"/></g></svg>
 <nav id="nav" aria-label="Chapters"></nav></header>
 <div id="rail" aria-hidden="true"><svg id="ship" viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM12 2v12M12 3l7 9h-7zM12 5L6 12h6z" fill="#B99A62" stroke="#E8D8B5" stroke-width=".5"/></svg></div>
-<main>
-<section id="c1" class="sea" data-t="I · The Unknown">
+<div id="landing"><section id="c1" class="sea" data-t="I · The Unknown">
 <div class="w"><span class="ch">CHAPTER I — THE UNKNOWN DESTINATION</span>
 <h1>THE MAZAUA CONTROVERSY</h1><p class="sub">Limasawa or Masao, Butuan?</p>
 <p class="q rv">Every voyage begins with a question. Every discovery brings us closer to the truth.</p>
 <p class="rv">In March 1521, the fleet of Ferdinand Magellan anchored at an island its chronicler called <em>Mazaua</em>. There, on Easter Sunday, March 31, a Mass was celebrated. Five centuries later, historians are still asked: where, exactly, was Mazaua?</p>
 <p class="rv">Two answers have competed for generations: <b>Limasawa</b>, off the southern tip of Leyte, and <b>Masao</b>, near the mouth of the Agusan River at Butuan. You are about to sail with the evidence and judge for yourself. No verdict yet — first, the voyage.</p>
 <span class="hand">“The map is blank where the answer should be…”</span>
-<button class="btn" id="begin">BEGIN THE VOYAGE</button></div></section>
+<button class="btn" id="begin">BEGIN THE VOYAGE</button><br><button class="btn alt" type="button" data-arc>THE SUPPLEMENTARY ARCHIVE</button><a class="btn alt" href="crew.html">THE CREW BEHIND THE VOYAGE</a></div></section></div>
+<main id="voyage" hidden>
 <script src="chapter2.js"></script>
 <script src="chapter3.js"></script>
 <script src="chapter4.js"></script>
 <script src="chapter5.js"></script>
 <script src="chapter6.js"></script>
 <script src="chapter7.js"></script>
-<script src="chapter8.js"></script>
 </main>
+<script src="archive.js"></script>
+<div id="unf" aria-hidden="true"><i class="l"></i><i class="r"></i></div><button id="snd" aria-pressed="true">♪ SOUND ON</button>
 <dialog id="dlg" aria-labelledby="dt"><h3 id="dt" style="color:var(--br);margin-top:0"></h3><dl id="dd"></dl><p><a id="dl" target="_blank" rel="noopener">Open the source ↗</a></p><button class="btn" id="cl">CLOSE</button></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -106,39 +142,55 @@ const hav=(a,b)=>{const r=Math.PI/180,[x,y,u,v]=[a[0],a[1],b[0],b[1]];const d=Ma
 function map(id){const g=[];for(let i=0;i<=5;i++){g.push(`<path d="M0 ${i*100}H520M${i*100} 0V480" stroke="#B99A62" opacity=".12"/>`)}
 let pts='';for(const k in P){const[x,y]=px(k);pts+=`<g class="pt" tabindex="0" role="button" aria-label="${P[k][2]}" data-k="${k}"><circle cx="${x}" cy="${y}" r="8" fill="${k=='M'?'#76543A':k=='L'?'#B99A62':'#E8D8B5'}" stroke="#E8D8B5"/><text x="${x+12}" y="${y+4}">${P[k][2]}</text></g>`}
 const[h,l,m,c]=['H','L','M','C'].map(px);
-return `<svg class="map" viewBox="0 0 520 480" role="img" aria-label="Schematic map of Homonhon, Limasawa, Masao and Cebu">${g.join('')}
+return `<svg class="map" viewBox="0 0 520 480" role="img" aria-label="Schematic map of Homonhon, Limasawa, Masao and Cebu">
+<image href="assets/images/treasure-map.jpg" x="0" y="0" width="520" height="480" preserveAspectRatio="xMidYMid slice" opacity=".28" style="filter:sepia(.9)" aria-hidden="true"/>${g.join('')}
 <g transform="translate(60 400)" opacity=".5"><circle r="30" fill="none" stroke="#B99A62"/><path d="M0-34L5 0 0 34-5 0Z" fill="#B99A62"/><text x="-4" y="-38">N</text></g>
-<path id="r1" d="M${h} L${l}" fill="none" stroke="#E8D8B5" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 6"/>
-<path id="r2" d="M${l} L${c}" fill="none" stroke="#E8D8B5" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 6"/>
-<g id="lats"></g>${pts}<text x="8" y="470" opacity=".6">Schematic; ~200 px per degree</text></svg>`}
+<path class="rL" d="M${h} L${l} L${c}" fill="none" stroke="#E8D8B5" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path class="rM" d="M${h} L${m} L${c}" fill="none" stroke="#B99A62" stroke-width="2.5" stroke-dasharray="7 6" opacity="0"/>
+<g class="lats"></g>${pts}<text x="8" y="470" opacity=".6">Schematic; ~200 px per degree</text></svg>`}
 INIT.forEach(f=>f());
 // nav
-const secs=$$('section');$('#nav').innerHTML=secs.map(s=>`<button data-id="${s.id}">${s.dataset.t}</button>`).join('');
-$$('#nav button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.id).scrollIntoView());
-$('#begin').onclick=()=>$('#c2').scrollIntoView();
+const secs=$$('#voyage section');$('#nav').innerHTML=secs.map(s=>`<button data-id="${s.id}">${s.dataset.t}</button>`).join('');
+const V={land:$('#landing'),voy:$('#voyage'),arc:$('#archive')};
+let cv='land',ys=0,from='land',began=false;
+const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function route(){const h=location.hash;
+if(h=='#voyage'&&!began)history.replaceState(null,'',location.pathname+location.search);
+const n=h=='#archive'&&V.arc?'arc':(h=='#voyage'&&began)?'voy':'land';
+if(n==cv)return;if(cv=='voy')ys=scrollY;if(n=='arc')from=cv;cv=n;
+for(const k in V)if(V[k])V[k].hidden=k!=n;document.body.classList.toggle('land',n=='land');
+if(n=='arc'&&$('#back'))$('#back').textContent=from=='voy'?'← RETURN TO THE VOYAGE':'← RETURN TO THE HOMEPAGE';
+scrollTo({top:n=='voy'?ys:0,behavior:'instant'});upd()}
+function setView(n){if(n=='voy'&&!began)n='land';location.hash=n=='voy'?'#voyage':n=='arc'?'#archive':'';route()}
+function go(id){const f=()=>document.getElementById(id).scrollIntoView();if(cv!='voy'){setView('voy');setTimeout(f,60)}else f()}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(e.target.closest('[data-arc]'))setView('arc')});
+$('#nav').insertAdjacentHTML('afterbegin','<button data-id="home">⌂ Home</button>');
+$$('#nav button').forEach(b=>b.onclick=()=>b.dataset.id=='home'?setView('land'):go(b.dataset.id));
+if(!V.arc)console.error('archive.js did not load: check that archive.js is in the same folder as index.html.');
+else{$('#archive .w').insertAdjacentHTML('afterbegin','<button class="btn alt" id="back" type="button">← RETURN TO THE HOMEPAGE</button><p class="sm">Supplementary archive — primary sources and research documents, apart from the main voyage.</p>');
+$('#back').onclick=()=>setView(from)}
+// audio (original synthesized score; starts only after a click)
+let ac,mg,tm,muted=false;try{muted=localStorage.mz=='0'}catch(e){}
+const sb=$('#snd');function sl(){sb.textContent=muted?'♪ SOUND OFF':'♪ SOUND ON';sb.setAttribute('aria-pressed',!muted)}sl();
+function nt(f,t,d,ty,v,lp){const o=ac.createOscillator(),g=ac.createGain(),l=ac.createBiquadFilter();o.type=ty;o.frequency.value=f;l.type='lowpass';l.frequency.value=lp;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(l);l.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.1)}
+const CH=[[146.8,174.6,220],[130.8,164.8,196],[116.5,146.8,174.6],[110,138.6,164.8]];
+function sched(i){if(!ac)return;const t=ac.currentTime+.1,c=CH[i%4];c.forEach(f=>nt(f*2,t,2.6,'sawtooth',.05,800));nt(c[0],t,.5,'sine',.5,200);nt(c[0],t+1.2,.5,'sine',.4,200);
+for(let j=0;j<8;j++)nt(c[j%3]*(j<3?4:j<6?4:2)*(j%2?1:1),t+j*.3,.28,'triangle',.07,2400);tm=setTimeout(()=>sched(i+1),2400)}
+function startMusic(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=muted?0:.5;mg.connect(ac.destination);sched(0)}ac.resume()}catch(e){}}
+sb.onclick=()=>{muted=!muted;try{localStorage.mz=muted?0:1}catch(e){}if(mg)mg.gain.value=muted?0:.5;sl()};
+$('#begin').onclick=()=>{began=true;document.body.classList.remove('locked');startMusic();const g=()=>setView('voy');if(REDUCED)return g();const u=$('#unf');u.className='go';setTimeout(g,1000);setTimeout(()=>u.className='',2400)};
 // scroll
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');if(x.target.id=='seal')x.target.classList.add('in');$$('#bars i').forEach(i=>i.style.width=i.dataset.w)}}),{threshold:.2});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');if(x.target.id=='seal')x.target.classList.add('in');if(x.target.id=='bars')$$('#bars i').forEach(i=>i.style.width=i.dataset.w)}}),{threshold:.2});
 $$('.rv,#seal,#bars').forEach(e=>io.observe(e));
 function upd(){const h=document.documentElement,p=scrollY/(h.scrollHeight-innerHeight||1);
 $('#ship').style.top=`calc(${p*100}% - ${p*24}px)`;$('#needle').style.transform=`rotate(${p*360}deg)`;
-
-// Chapter 2 route: first scroll draws Homonhon → Limasawa;
-// the next scroll continues Limasawa → Cebu.
-const route1=$('#map1 #r1'),route2=$('#map1 #r2');
-const section=$('#c2');
-if(route1&&route2&&section){
-  const distance=Math.max(0,-section.getBoundingClientRect().top);
-  const step=80;
-  const draw=(path,amount)=>{
-    const length=path.getTotalLength();
-    path.style.strokeDasharray=`${length} ${length}`;
-    path.style.strokeDashoffset=String(length*(1-Math.max(0,Math.min(1,amount))));
-  };
-  draw(route1,distance/step);
-  draw(route2,(distance-step)/step);
-}
+if(cv!='voy'){$$('#nav button').forEach(b=>b.classList.remove('on'));return}
+const m=$('#map1 .rL'),mp=$('#map1');
+if(m&&mp){const span=Math.min(700,Math.max(300,innerHeight*.6));let q=Math.min(1,Math.max(0,(-$('#c2').getBoundingClientRect().top)/span));if(REDUCED)q=1;
+try{const L=m.getTotalLength();if(q>=1){m.style.strokeDasharray='';m.style.strokeDashoffset=''}else{m.style.strokeDasharray=L+' '+L;m.style.strokeDashoffset=L*(1-q)}}catch(e){}}
 let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.5)cur=s});
 $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id==cur.id));
-if(cur.id=='c8'&&p>.97)$('#seal').classList.add('in')}
-addEventListener('scroll',upd,{passive:true});upd();
+if(cur.id=='c7'&&p>.97)$('#seal').classList.add('in')}
+addEventListener('scroll',upd,{passive:true});upd();route();
 </script></body></html>

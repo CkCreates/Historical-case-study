@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Crew Behind the Voyage</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0A1926;color:#29251F;font:20px/1.6 'Cormorant Garamond',Georgia,serif;padding-bottom:env(safe-area-inset-bottom,0)}
+a.b,button{font:700 13px 'Cinzel',Georgia,serif;letter-spacing:.15em;background:#B99A62;color:#0A1926;border:0;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0));background:#0A1926;z-index:5;border-bottom:1px solid #76543A}
+.scroll{max-width:720px;margin:90px auto 60px;padding:50px 28px;background:linear-gradient(#E8D8B5,#CBB58E);box-shadow:0 0 0 4px #76543A,0 20px 50px #000;text-align:center;width:calc(100% - 24px)}
+h1,h2{font-family:'Cinzel',Georgia,serif;color:#76543A;line-height:1.2}h1{font-size:clamp(26px,6vw,44px)}h2{font-size:clamp(20px,4vw,28px);border-top:2px double #76543A;border-bottom:2px double #76543A;padding:10px 0;margin-top:50px}
+.s{font-style:italic;font-size:22px}.n{font-size:24px;margin:14px 0;opacity:0;transform:translateY(20px);transition:.8s}.n.in{opacity:1;transform:none}.n small{display:block;font-size:15px;color:#76543A;font-style:italic}
+.end{margin-top:50px;font-size:24px;font-style:italic}
+@media(prefers-reduced-motion:reduce){.n{opacity:1;transform:none;transition:none}}</style></head><body>
+<div class="bar"><a class="b" href="index.html">← RETURN TO THE HOMEPAGE</a><button id="m" aria-pressed="true">♪ SOUND ON</button></div>
+<main class="scroll"><h1>THE CREW BEHIND THE VOYAGE</h1><p class="s">Every historical journey is made possible by those who investigate, document, and bring the story to life.</p>
+<h2>RESEARCHERS</h2><p>Historical research, gathering sources, fact-checking, analyzing the claims, writing the content.</p>
+<div id="res"></div>
+<h2>DEVELOPMENT (CODING)</h2><p>Architecture, HTML, CSS and visual design, JavaScript, animation, integration and debugging.</p>
+<div id="dev"></div>
+<p class="end">Every voyage has its crew. Behind this exploration of history are the people whose research, creativity, and dedication brought the story to life.</p></main>
+<script>
+/* Crew names: add entries as ['Name','Role'] (role optional). Entries appear under their heading. */
+const CREW={res:[],dev:[]};
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.3});
+for(const k in CREW){const box=document.getElementById(k);CREW[k].forEach(([n,r])=>{const d=document.createElement('div');d.className='n';d.textContent=n;if(r){const s=document.createElement('small');s.textContent=r;d.appendChild(s)}box.appendChild(d);io.observe(d)})}
+let mu=false,ac,done=false;try{mu=localStorage.mz=='0'}catch(e){}const b=document.getElementById('m');function sl(){b.textContent=mu?'♪ SOUND OFF':'♪ SOUND ON';b.setAttribute('aria-pressed',!mu)}sl();
+function hm(){if(done||mu)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume().then(()=>{if(ac.state!='running'||done)return;done=true;[[190,0],[150,.25]].forEach(([f,d])=>{const t=ac.currentTime+d,o=ac.createOscillator(),q=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.8,t+.2);q.type='bandpass';q.frequency.value=f>170?750:520;q.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.5,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(q);q.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.25)})})}catch(e){}}
+hm();['pointerdown','keydown'].forEach(k=>addEventListener(k,hm));
+b.onclick=()=>{mu=!mu;try{localStorage.mz=mu?0:1}catch(e){}sl()};</script></body></html>

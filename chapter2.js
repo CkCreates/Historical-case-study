@@ -1,6 +1,5 @@
 
-/* Chapter 2 — The Voyage of 1521
-   Timeline and details are based on the uploaded MAZAUA CONTROVERSY.pdf. */
+/* Chapter 2 — The Voyage of 1521 */
 
 document.write(`
 <style>
@@ -44,14 +43,12 @@ document.write(`
     Follow the expedition’s recorded route from Samar and Homonhon to Mazaua, then onward to Cebu. Scroll down and watch the voyage unfold.
   </p>
 
-  <!-- ORIGINAL SCHEMATIC MAP POSITION -->
   <div id="map1"></div>
 
   <p class="route-note rv">
     <b>Reading the map:</b> this is a simplified orientation map, not a modern navigation chart. The identification of Mazaua with Limasawa or Masao is an interpretation based on the recorded latitude, distance and sailing directions.
   </p>
 
-  <!-- ANIMATED SHIP -->
   <div class="voyage-art rv" role="img" aria-label="Illustration of a sixteenth-century sailing ship crossing the sea beneath a night sky">
     <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -75,7 +72,6 @@ document.write(`
 
       <path d="M0 119 Q95 103 180 119 T360 119 T540 119 T760 119" fill="none" stroke="#b99a62" opacity=".4"/>
 
-      <!-- Ship raised higher; animated movement -->
       <g transform="translate(365 20)">
         <g>
           <animateTransform
@@ -154,7 +150,7 @@ document.write(`
   <span class="mini">THE LOCATION IN QUESTION</span>
   <p style="margin-top:8px">
     <a href="https://philippinediaryproject.com/in-focus/magellan-elcano-500-years/" target="_blank" rel="noopener noreferrer">View Pigafetta’s March 28 journal entry ↗</a>
- 
+  </p>
 </article>
 
     <article class="voyage-stop rv">
@@ -205,7 +201,7 @@ document.write(`
 
   <p class="fact">
     <span class="tag">DOCUMENTED</span>
-    The dates and events above follow the voyage chronology presented in the group’s PDF, especially its discussion of Pigafetta and Albo. The surviving accounts do not always give identical measurements or wording.
+    The dates and events above follow the eyewitness narratives of Pigafetta and the pilot Francisco Albo. The surviving accounts do not always give identical measurements or wording.
   </p>
 
   <p class="interp">
@@ -222,7 +218,6 @@ document.write(`
 `);
 
 (window.INIT = window.INIT || []).push(function() {
-  // Original schematic map from index.html.
-  // index.html controls the scroll-based route-line animation.
+  // The schematic map is drawn by map() in index.html, which also animates the route line on scroll.
   $('#c2 #map1').innerHTML = map(1);
 });

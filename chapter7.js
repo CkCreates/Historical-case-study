@@ -1,12 +1,12 @@
-/* Chapter 7 of the Mazaua voyage */
+/* Chapter 6 — The Panel */
 document.write(`
 <style>
 
-#c7 .w {
+#c6 .w {
     max-width: 960px;
 }
 
-#c7 .ch {
+#c6 .ch {
     display: block;
     letter-spacing: 4px;
     font-size: 13px;
@@ -14,25 +14,25 @@ document.write(`
     opacity: 0.8;
 }
 
-#c7 h2 {
+#c6 h2 {
     font-size: clamp(38px, 4vw, 52px);
     margin-bottom: 30px;
     padding-bottom: 18px;
     border-bottom: 1px solid rgba(139, 113, 67, 0.4);
 }
 
-#c7 .w > p:first-of-type {
+#c6 .pan > div > p:first-of-type {
     line-height: 1.85;
     margin-bottom: 28px;
 }
 
-#c7 ul {
+#c6 ul {
     list-style: none;
     padding: 0;
     margin: 25px 0 30px;
 }
 
-#c7 ul li {
+#c6 ul li {
     position: relative;
     padding: 14px 18px 14px 40px;
     margin-bottom: 10px;
@@ -42,7 +42,7 @@ document.write(`
     border-radius: 2px;
 }
 
-#c7 ul li::before {
+#c6 ul li::before {
     content: "◆";
     position: absolute;
     left: 15px;
@@ -51,23 +51,23 @@ document.write(`
     color: var(--br);
 }
 
-#c7 ul li b {
+#c6 ul li b {
     color: #735537;
 }
 
-#c7 a {
+#c6 a {
     color: #80623c;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: color 0.2s ease;
 }
 
-#c7 a:hover {
+#c6 a:hover {
     color: #b08b4e;
 }
 
 
-#c7 .tl {
+#c6 .tl {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
@@ -76,7 +76,7 @@ document.write(`
     border-top: 1px solid rgba(139, 113, 67, 0.35);
 }
 
-#c7 .tl > div {
+#c6 .tl > div {
     min-width: 0;
     box-sizing: border-box;
     padding: 15px;
@@ -88,12 +88,12 @@ document.write(`
                 background 0.2s ease;
 }
 
-#c7 .tl > div:hover {
+#c6 .tl > div:hover {
     transform: translateY(-4px);
     background: rgba(139, 113, 67, 0.15);
 }
 
-#c7 .tl > div b {
+#c6 .tl > div b {
     display: block;
     font-size: 19px;
     white-space: nowrap;
@@ -101,22 +101,22 @@ document.write(`
     color: #80623c;
 }
 
-/* Remove old timeline decorations */
-#c7 .tl::before,
-#c7 .tl::after,
-#c7 .tl > div::before,
-#c7 .tl > div::after {
+/* Timeline decorations from the base stylesheet are replaced by the card layout */
+#c6 .tl::before,
+#c6 .tl::after,
+#c6 .tl > div::before,
+#c6 .tl > div::after {
     display: none !important;
 }
 
 
 @media (max-width: 850px) {
-    #c7 .tl {
+    #c6 .tl {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
 
-    #c7 .tl > div:last-child {
+    #c6 .tl > div:last-child {
         grid-column: 1 / -1;
     }
 }
@@ -124,65 +124,75 @@ document.write(`
 
 @media (max-width: 500px) {
 
-    #c7 .w {
+    #c6 .w {
         width: 100%;
     }
 
-    #c7 .ch {
+    #c6 .ch {
         font-size: 10px;
         letter-spacing: 2px;
         margin-bottom: 22px;
     }
 
-    #c7 h2 {
+    #c6 h2 {
         font-size: 34px;
         margin-bottom: 22px;
         padding-bottom: 13px;
     }
 
-    #c7 .w > p:first-of-type {
+    #c6 .pan > div > p:first-of-type {
         line-height: 1.7;
     }
 
-    #c7 ul li {
+    #c6 ul li {
         padding: 12px 12px 12px 34px;
         font-size: 15px;
         line-height: 1.65;
     }
 
-    #c7 ul li::before {
+    #c6 ul li::before {
         left: 12px;
         top: 15px;
     }
 
-    #c7 .tl {
+    #c6 .tl {
         grid-template-columns: 1fr;
         gap: 12px;
         margin-top: 28px !important;
         padding-top: 20px;
     }
 
-    #c7 .tl > div {
+    #c6 .tl > div {
         padding: 14px 16px;
         line-height: 1.5;
     }
 
-    #c7 .tl > div b {
+    #c6 .tl > div b {
         font-size: 18px;
         margin-bottom: 5px;
     }
 }
+
+#c6 .pan{margin-bottom:10px}
+#c6 .pan figcaption{color:var(--ink)}
 </style>
 
-<section id="c7" class="par" data-t="VII · Inquiry">
+<section id="c6" class="par" data-t="VI · Inquiry">
 <div class="w">
 
 <span class="ch" style="color:var(--br)">
-CHAPTER VII — THE HISTORICAL INVESTIGATION
+CHAPTER VI — THE HISTORICAL INVESTIGATION
 </span>
 
 <h2>The Panel</h2>
 
+<div class="pan">
+<figure>
+<div class="ph" id="mojPh"><svg viewBox="0 0 100 130" width="60%" aria-hidden="true"><circle cx="50" cy="42" r="22" fill="#76543A"/><path d="M10 130c0-35 18-52 40-52s40 17 40 52z" fill="#76543A"/></svg></div>
+<figcaption>Dr. Resil B. Mojares, chair of the Mojares Panel.</figcaption>
+</figure>
+
+<div>
 <p class="rv">
 Philippine historical institutions reviewed the question more than once.
 The most recent and detailed review was by the <b>Mojares Panel</b>
@@ -210,16 +220,17 @@ the NHCP affirmed Limasawa as the site of the first Mass.
 
 <p class="rv">
 Read the full reasoning rather than a summary:
-<a href="https://www.nqc.gov.ph/wp-content/uploads/2020/07/Mojares-Panel-Report.pdf" target="_blank">
+<a href="https://www.nqc.gov.ph/wp-content/uploads/2020/07/Mojares-Panel-Report.pdf" target="_blank" rel="noopener">
 Final Report of the Mojares Panel [2]
 </a>
 and
-<a href="https://www.nqc.gov.ph/en/resources/ending-the-limasawa-controversy/" target="_blank">
+<a href="https://www.nqc.gov.ph/en/resources/ending-the-limasawa-controversy/" target="_blank" rel="noopener">
 Ending the Limasawa Controversy [1]
-</a>, which also cover the NHCP resolution. I have summarized only broadly
-here; specific page numbers, vote counts and resolution numbers should be
-taken from those documents.
+</a>, which also cover the NHCP resolution. This summary is deliberately brief;
+page references, vote counts and resolution numbers are given in those documents.
 </p>
+</div>
+</div>
 
 <div class="tl rv" style="margin-top:30px">
 
@@ -236,7 +247,7 @@ Ramusio’s printed text.
 <div>
 <b>1874</b>
 Hakluyt Society publishes English translations incl. Albo’s log.
-<a href="https://www.gutenberg.org/files/74723/74723-h/74723-h.htm" target="_blank">[4][5]</a>
+<a href="https://www.gutenberg.org/files/74723/74723-h/74723-h.htm" target="_blank" rel="noopener">[4][5]</a>
 </div>
 
 <div>
@@ -250,7 +261,21 @@ Quincentenary commemoration.
 </div>
 
 </div>
+
+<div class="vrow">
+<button class="btn" type="button" data-arc>EXPLORE THE SUPPLEMENTARY ARCHIVE</button>
+<p>Seen the evidence? Complete your voyage.</p>
+<button class="btn" type="button" id="vc">VOYAGE COMPLETE</button>
+</div>
+
 </div>
 </section>
 `);
 
+(window.INIT=window.INIT||[]).push(function(){
+$('#vc').onclick=()=>{$('#c7').scrollIntoView();setTimeout(()=>$('#seal').classList.add('in'),700)};
+// Portrait: shown when assets/images/mojares.jpg exists; otherwise the neutral silhouette stays.
+const i=new Image();
+i.onload=()=>{i.alt='Portrait of Resil B. Mojares, chair of the Mojares Panel';i.loading='lazy';$('#mojPh').replaceWith(i)};
+i.src='assets/images/mojares.jpg';
+});
