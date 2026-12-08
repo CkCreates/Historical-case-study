@@ -1,5 +1,25 @@
 /* Chapter 7 — The Destination */
 document.write(`
+<style>
+#c7 { padding-bottom: 0; }
+#c7 .w { position: relative; z-index: 1; }   /* keeps the text on top of the photo */
+
+.c7-church { position: relative; margin: -70px -20px 0; pointer-events: none; }
+.c7-church img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 100%;   /* crops most of the sky */
+  filter: sepia(.85) saturate(.75) contrast(.95) brightness(1.08);      /* paper colors */
+  mix-blend-mode: multiply; opacity: .92;                               /* blends into the page */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 35%, #000 85%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 35%, #000 85%, transparent 100%);
+}
+
+@media (max-width: 700px) {
+  .c7-church { margin-top: -40px; }
+  .c7-church img { aspect-ratio: 4 / 3; object-position: 60% 100%; }
+}
+</style>
+
 <section id="c7" class="light" data-t="VII · Limasawa">
 
 <div class="w" style="color:var(--ink)"><span class="ch" style="color:var(--br)">CHAPTER VII — THE DESTINATION</span>
@@ -24,7 +44,15 @@ document.write(`
 
 <div id="bib" class="srcgrid"></div>
 
-<p class="sm" style="color:var(--br)">Each source is labelled by type so that readers can weigh it. Open the source and read it directly: CHECK LINK only tests whether the address responds from your browser.</p></div></section>
+<p class="sm" style="color:var(--br)">Each source is labelled by type so that readers can weigh it. Open the source and read it directly: CHECK LINK only tests whether the address responds from your browser.</p>
+
+<p class="sm" style="color:var(--br)">Image: St. Joseph Cathedral, Butuan City. Source: Wikimedia Commons, “File:St Joseph Cathedral - Butuan City.jpg”.</p></div>
+
+<div class="c7-church">
+  <img src="assets/images/Butuan_City.png" alt="St. Joseph Cathedral in Butuan City under a clear blue sky" loading="lazy" onerror="this.parentNode.style.display='none'">
+</div>
+
+</section>
 `);
 (window.INIT=window.INIT||[]).push(function(){
 // bib
