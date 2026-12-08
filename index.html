@@ -168,6 +168,7 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.target.closest('[data-arc]'))setView('arc')});
 $('#nav').insertAdjacentHTML('afterbegin','<button data-id="home">⌂ Home</button>');
 $$('#nav button').forEach(b=>b.onclick=()=>b.dataset.id=='home'?setView('land'):go(b.dataset.id));
+  $('#nav [data-id="c7"]').hidden=true;
 if(!V.arc)console.error('archive.js did not load: check that archive.js is in the same folder as index.html.');
 else{$('#archive .w').insertAdjacentHTML('afterbegin','<button class="btn alt" id="back" type="button">← RETURN TO THE HOMEPAGE</button><p class="sm">Supplementary archive — primary sources and research documents, apart from the main voyage.</p>');
 $('#back').onclick=()=>setView(from)}
@@ -190,7 +191,7 @@ if(cv!='voy'){$$('#nav button').forEach(b=>b.classList.remove('on'));return}
 const m=$('#map1 .rL'),mp=$('#map1');
 if(m&&mp){const span=Math.min(700,Math.max(300,innerHeight*.6));let q=Math.min(1,Math.max(0,(-$('#c2').getBoundingClientRect().top)/span));if(REDUCED)q=1;
 try{const L=m.getTotalLength();if(q>=1){m.style.strokeDasharray='';m.style.strokeDashoffset=''}else{m.style.strokeDasharray=L+' '+L;m.style.strokeDashoffset=L*(1-q)}}catch(e){}}
-let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.5)cur=s});
+let cur=secs[0];secs.forEach(s=>{if(!s.hidden&&s.getBoundingClientRect().top<innerHeight*.5)cur=s});
 $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id==cur.id));
 if(cur.id=='c7'&&p>.97)$('#seal').classList.add('in')}
 addEventListener('scroll',upd,{passive:true});upd();route();
