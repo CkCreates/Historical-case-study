@@ -270,11 +270,12 @@ Quincentenary commemoration.
 
 </div>
 </section>
-`};
+`);
 
 (window.INIT=window.INIT||[]).push(function(){
 $('#vc').onclick=()=>{
   const c7=$('#c7');
+  if(!c7)return;
   c7.hidden=false;
   const nb=$('#nav [data-id="c7"]'); if(nb) nb.hidden=false;
   c7.scrollIntoView();
