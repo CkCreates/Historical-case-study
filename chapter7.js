@@ -46,7 +46,7 @@ document.write(`
 
 <p class="sm" style="color:var(--br)">Each source is labelled by type so that readers can weigh it. Open the source and read it directly: CHECK LINK only tests whether the address responds from your browser.</p>
 
-<p class="sm" style="color:var(--br)">Image: St. Joseph Cathedral, Butuan City. Source: Wikimedia Commons, “File:St Joseph Cathedral - Butuan City.jpg”.</p></div>
+<p class="sm" style="color:var(--br)">Image: St. Joseph Cathedral, Butuan City.</p></div>
 
 <div class="c7-church">
   <img src="assets/images/Butuan_City.png" alt="St. Joseph Cathedral in Butuan City under a clear blue sky" loading="lazy" onerror="this.parentNode.style.display='none'">
