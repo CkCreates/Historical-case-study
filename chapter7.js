@@ -20,7 +20,7 @@ document.write(`
 }
 </style>
 
-<section id="c7" class="light" data-t="VII · Limasawa">
+ <section id="c7" class="light" data-t="VII · Limasawa" hidden>
 
 <div class="w" style="color:var(--ink)"><span class="ch" style="color:var(--br)">CHAPTER VII — THE DESTINATION</span>
 <h2 style="color:var(--br)">Land at Limasawa</h2>
