@@ -18,7 +18,32 @@ h1,h2{font-family:'Cinzel',Georgia,serif;color:#76543A;line-height:1.2}h1{font-s
 <p class="end">Every voyage has its crew. Behind this exploration of history are the people whose research, creativity, and dedication brought the story to life.</p></main>
 <script>
 /* Crew names: add entries as ['Name','Role'] (role optional). Entries appear under their heading. */
-const CREW={res:[],dev:[]};
+const CREW={
+  res:[
+    ['Balanta, John Renz D. '],
+    ['Camia, Rizen M','FINGERIST'],
+    ['Gonzales, Danaya Lour M.'],
+    ['Iradie, Khlyt Fey C.'],
+    ['Manalo, Leon Cezar', 'Kingkong x Godzilla'],
+    ['Marmol, John Alexis S.' ],
+    ['Musngi, Shanelle T.'],
+    ['Orivida, Angel V.']
+    ['Satombo, Princess Jane R.'],
+ 
+  ],
+  dev:[
+    ['Cagayan, Daniel Adrian R.'],
+    ['Capistrano, Vhan Lexter C.'],
+    ['De Jesus, Sherdee Dior M.'],
+    ['Enriquez III, Rouel R. '],
+    ['Gadduang, John Brix L.', 'THE GOAT'],
+    ['Leongson, Jack G.'],
+    ['Mascardo, Cedrick C.'],
+    ['Potestades, Ghinger Kim A.'],
+    ['Cogay, Cleo Andres T.']
+ 
+  ]
+};
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.3});
 for(const k in CREW){const box=document.getElementById(k);CREW[k].forEach(([n,r])=>{const d=document.createElement('div');d.className='n';d.textContent=n;if(r){const s=document.createElement('small');s.textContent=r;d.appendChild(s)}box.appendChild(d);io.observe(d)})}
 let mu=false,ac,done=false;try{mu=localStorage.mz=='0'}catch(e){}const b=document.getElementById('m');function sl(){b.textContent=mu?'♪ SOUND OFF':'♪ SOUND ON';b.setAttribute('aria-pressed',!mu)}sl();
