@@ -278,7 +278,6 @@ $('#vc').onclick=()=>{
   const nb=$('#nav [data-id="c7"]'); if(nb) nb.hidden=false;
   c7.scrollIntoView();
   setTimeout(()=>$('#seal').classList.add('in'),700);
-};
 // Portrait: shown when assets/images/mojares.jpg exists; otherwise the neutral silhouette stays.
 const i=new Image();
 i.onload=()=>{i.alt='Portrait of Resil B. Mojares, chair of the Mojares Panel';i.loading='lazy';$('#mojPh').replaceWith(i)};
