@@ -18,9 +18,21 @@ document.write(`
   .c7-church { margin-top: -40px; }
   .c7-church img { aspect-ratio: 4 / 3; object-position: 60% 100%; }
 }
+
+/* Stamp: solid border + outline instead of a double border, so it does not vanish on repaint */
+#c7 .seal{
+  border:3px solid #8b2d20;
+  outline:2px solid #8b2d20; outline-offset:4px;
+  will-change:transform; backface-visibility:hidden;
+}
+#c7 .seal.in{animation:st2 .7s ease-out both}
+@keyframes st2{
+  from{transform:scale(2.2) rotate(-6deg);opacity:0}
+  to{transform:scale(1) rotate(-6deg);opacity:1}
+}
 </style>
 
- <section id="c7" class="light" data-t="VII · Limasawa" hidden>
+<section id="c7" class="light" data-t="VII · Limasawa" hidden>
 
 <div class="w" style="color:var(--ink)"><span class="ch" style="color:var(--br)">CHAPTER VII — THE DESTINATION</span>
 <h2 style="color:var(--br)">Land at Limasawa</h2>
